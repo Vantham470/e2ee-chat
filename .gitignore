@@ -6,3 +6,8 @@ __pycache__/
 instance/
 uploads/
 *.pem
+
+venv/
+node_modules/
+__pycache__/
+.env
