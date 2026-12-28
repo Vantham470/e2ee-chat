@@ -6,7 +6,7 @@ import { deriveChatKey, encryptMessage, decryptMessage } from './crypto/messages
 
 export default function App() {
   const [user, setUser] = useState(null)
-  const [text, setText] = useState('Hello friend')
+  const [text, setText] = useState('Hello World! from Vevinho')
   const [result, setResult] = useState(null)
 
   // Temporary test: two pretend users in one browser.
