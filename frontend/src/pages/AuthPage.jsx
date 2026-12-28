@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { login, register } from '../api'
+import { createKeyPair, savePrivateKey } from '../crypto/keys'
 
 export default function AuthPage({ onLogin }) {
   const [isNew, setIsNew] = useState(false)
@@ -13,8 +14,13 @@ export default function AuthPage({ onLogin }) {
     setError('')
     setBusy(true)
     try {
-      // Task 1.5: replace this placeholder with a real ECDH public key.
-      if (isNew) await register(username, password, 'placeholder-key')
+      if (isNew) {
+        const { publicKey, privateKey } = await createKeyPair()
+        await register(username, password, publicKey)
+        // Saved only after the server accepts, so a taken username
+        // can't overwrite an existing key.
+        await savePrivateKey(username, privateKey)
+      }
       onLogin(await login(username, password))
     } catch (err) {
       setError(err.message)
